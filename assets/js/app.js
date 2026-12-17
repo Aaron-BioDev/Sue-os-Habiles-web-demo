@@ -79,6 +79,45 @@ function clearErrors() {
   formFeedback.className = "form-feedback";
 }
 
+const legalModal = document.getElementById("legalModal");
+const legalModalClose = document.getElementById("legalModalClose");
+const legalModalTitle = document.getElementById("legalModalTitle");
+const legalTerms = document.getElementById("legalTerms");
+const legalPrivacy = document.getElementById("legalPrivacy");
+const legalOpeners = document.querySelectorAll("[data-legal-open]");
+
+function openLegalModal(type) {
+  if (!legalModal) return;
+  const isPrivacy = type === "privacy";
+  if (legalModalTitle) legalModalTitle.textContent = isPrivacy ? "Aviso de privacidad" : "Términos y condiciones";
+  if (legalTerms) legalTerms.hidden = isPrivacy;
+  if (legalPrivacy) legalPrivacy.hidden = !isPrivacy;
+  legalModal.classList.add("is-open");
+  legalModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLegalModal() {
+  if (!legalModal) return;
+  legalModal.classList.remove("is-open");
+  legalModal.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+}
+
+legalOpeners.forEach((btn) => {
+  btn.addEventListener("click", () => openLegalModal(btn.getAttribute("data-legal-open")));
+});
+
+if (legalModalClose) legalModalClose.addEventListener("click", closeLegalModal);
+if (legalModal) {
+  legalModal.addEventListener("click", (e) => {
+    if (e.target && e.target.matches("[data-legal-close]")) closeLegalModal();
+  });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && legalModal && legalModal.classList.contains("is-open")) closeLegalModal();
+});
+
 function isValidEmail(email) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }

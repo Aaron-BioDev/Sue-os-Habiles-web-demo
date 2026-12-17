@@ -4,6 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Armonía y Serenidad Spa en Mariano Otero, Zapopan. Masajes, faciales y rituales de bienestar en un espacio cálido, privado y pensado para mujeres.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Armonía y Serenidad Spa | Bienestar para mujeres en Zapopan">
+  <meta property="og:description" content="Masajes, faciales y rituales de bienestar en un espacio cálido, privado y pensado para mujeres en Zapopan.">
+  <meta property="og:image" content="https://armoniayserenidadspa.com/assets/logos/LogoFondo.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Logo de Armonía y Serenidad Spa">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Armonía y Serenidad Spa | Bienestar para mujeres en Zapopan">
+  <meta name="twitter:description" content="Masajes, faciales y rituales de bienestar en un espacio cálido, privado y pensado para mujeres en Zapopan.">
+  <meta name="twitter:image" content="https://armoniayserenidadspa.com/assets/logos/LogoFondo.jpg">
   <title>Armonía y Serenidad Spa | Bienestar para mujeres en Zapopan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -372,12 +383,71 @@
         <p>Av. Mariano Otero, Zapopan, Jalisco</p>
         <p><a class="footer-link" href="tel:+523300000000">+52 33 0000 0000</a></p>
         <p><a class="footer-link" href="mailto:hola@armoniayserenidadspa.com">hola@armoniayserenidadspa.com</a></p>
+        <div class="footer-links">
+          <button type="button" class="footer-link-btn" data-legal-open="terms">Términos y condiciones</button>
+          <button type="button" class="footer-link-btn" data-legal-open="privacy">Aviso de privacidad</button>
+        </div>
       </div>
     </div>
+
+    <div class="container footer-legal">
+      <div class="legal-badges" aria-label="Información legal y de consumo">
+        <div class="legal-badge">
+          <img class="legal-badge-logo" src="assets/logos/legal/profeco.png" alt="PROFECO, Procuraduría Federal del Consumidor" loading="lazy" decoding="async">
+          <div class="legal-badge-copy">
+            <p class="legal-badge-title">Atención al consumidor</p>
+            <p class="legal-badge-text">Para dudas o aclaraciones, contáctanos primero. También puedes acudir a PROFECO (Procuraduría Federal del Consumidor) para orientación y conciliación.</p>
+            <a class="legal-badge-link" href="https://www.gob.mx/profeco" target="_blank" rel="noopener noreferrer">www.gob.mx/profeco</a>
+          </div>
+        </div>
+        <div class="legal-badge">
+          <div class="legal-badge-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          </div>
+          <div class="legal-badge-copy">
+            <p class="legal-badge-title">Información legal</p>
+            <p class="legal-badge-text">Precios en MXN y sujetos a cambio sin previo aviso. Los servicios se brindan con previa cita y valoración previa cuando aplique.</p>
+          </div>
+        </div>
+      </div>
+      <p class="legal-disclaimer">Los resultados de los tratamientos pueden variar según cada persona. La información de este sitio es orientativa y no sustituye una valoración profesional.</p>
+    </div>
+
     <div class="container footer-bottom">
       <p class="footer-copy">&copy; 2026 Armonía y Serenidad Spa. Todos los derechos reservados.</p>
     </div>
   </footer>
+
+  <div class="legal-modal" id="legalModal" aria-hidden="true">
+    <div class="legal-modal-backdrop" data-legal-close></div>
+    <div class="legal-modal-panel" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <div class="legal-modal-head">
+        <div>
+          <p class="section-label">Información legal</p>
+          <h2 class="legal-modal-title" id="legalModalTitle">Términos y condiciones</h2>
+        </div>
+        <button type="button" class="legal-modal-close" id="legalModalClose" aria-label="Cerrar">Cerrar</button>
+      </div>
+      <div class="legal-modal-body">
+        <div class="legal-doc" id="legalTerms">
+          <p><strong>Armonía y Serenidad Spa</strong> ofrece servicios de bienestar y cuidado personal con previa cita. Al usar este sitio o solicitar una cita, aceptas lo siguiente:</p>
+          <p><strong>Reservaciones y citas.</strong> Las citas se confirman por WhatsApp, teléfono o correo. Te recomendamos llegar con 10 minutos de anticipación. Si necesitas cancelar o reprogramar, avísanos con al menos 24 horas de anticipación.</p>
+          <p><strong>Servicios y valoración.</strong> Los tratamientos se brindan con fines de bienestar y relajación. Antes de iniciar, podemos realizar preguntas de valoración para adaptar el servicio. Si existe alguna contraindicación, el servicio podrá ajustarse o reprogramarse por seguridad.</p>
+          <p><strong>Precios y pagos.</strong> Los precios se expresan en pesos mexicanos (MXN) y pueden cambiar sin previo aviso. Aceptamos efectivo (MXN), transferencia bancaria y pago con tarjeta (sujeto a disponibilidad).</p>
+          <p><strong>Responsabilidad.</strong> Los resultados pueden variar según cada persona. La información del sitio es informativa y no sustituye asesoría médica o dermatológica profesional.</p>
+          <p><strong>Contacto.</strong> Para dudas o aclaraciones: +52 33 0000 0000 / hola@armoniayserenidadspa.com.</p>
+        </div>
+        <div class="legal-doc" id="legalPrivacy" hidden>
+          <p><strong>Responsable.</strong> Armonía y Serenidad Spa, con domicilio en Av. Mariano Otero, Zapopan, Jalisco, es responsable del uso y protección de tus datos personales.</p>
+          <p><strong>Datos que recabamos.</strong> Nombre, teléfono/WhatsApp, correo electrónico y el mensaje o servicio de interés que nos compartes mediante el formulario o canales de contacto.</p>
+          <p><strong>Finalidad.</strong> Usamos tus datos para responder solicitudes, agendar citas, confirmar disponibilidad, dar seguimiento a servicios y brindar atención al cliente.</p>
+          <p><strong>Transferencias y conservación.</strong> No vendemos tus datos personales. Solo se compartirán cuando sea necesario para cumplir obligaciones legales o requerimientos de autoridad competente. Conservamos la información el tiempo necesario para atender tu solicitud y fines administrativos.</p>
+          <p><strong>Derechos ARCO.</strong> Puedes solicitar acceso, rectificación, cancelación u oposición al tratamiento de tus datos, así como limitar su uso, escribiendo a <a class="text-link" href="mailto:hola@armoniayserenidadspa.com">hola@armoniayserenidadspa.com</a>.</p>
+          <p><strong>Actualizaciones.</strong> Este aviso puede actualizarse. La versión vigente estará disponible en este sitio web.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="assets/js/app.js"></script>
 </body>
