@@ -1400,46 +1400,60 @@ html[data-theme="dark"] .select-wrap select {
 }
 
 .site-footer {
-  padding: 56px 0 0;
+  padding: 64px 0 0;
   background: #e3e8dc;
   border-top: 1px solid #c8d2be;
 }
 
 html[data-theme="dark"] .site-footer {
   background: #171c15;
+  border-top-color: #3a4337;
 }
 
 .footer-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
   align-items: start;
-  padding-bottom: 36px;
-  border-bottom: 1px solid var(--line);
+  padding-bottom: 40px;
 }
 
 .brand-footer {
-  margin-bottom: 16px;
+  margin-bottom: 0;
 }
 
 .footer-tagline {
   font-size: 1rem;
   color: var(--ink-soft);
-  line-height: 1.75;
-  max-width: 340px;
-  margin-top: 18px;
+  line-height: 1.8;
+  max-width: 360px;
+  margin-top: 20px;
 }
 
 .footer-contact {
   justify-self: end;
-  text-align: right;
+  text-align: left;
+  width: min(100%, 420px);
+}
+
+.footer-contact-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
 }
 
 .footer-contact p {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   color: var(--ink-soft);
-  margin-bottom: 10px;
-  line-height: 1.6;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.footer-contact p:last-of-type {
+  margin-bottom: 0;
 }
 
 .footer-link {
@@ -1447,23 +1461,20 @@ html[data-theme="dark"] .site-footer {
   text-decoration: underline;
   text-decoration-color: #b6c4a8;
   text-underline-offset: 3px;
+  transition: color var(--transition);
 }
 
 .footer-link:hover {
   color: var(--olive-deep);
 }
 
-.footer-bottom {
-  padding: 24px 0 36px;
-}
-
-
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 18px;
-  margin-top: 16px;
-  justify-content: flex-end;
+  gap: 10px 20px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
 }
 
 .footer-link-btn {
@@ -1475,6 +1486,8 @@ html[data-theme="dark"] .site-footer {
   padding: 0;
   border: 0;
   background: none;
+  cursor: pointer;
+  transition: color var(--transition);
 }
 
 .footer-link-btn:hover {
@@ -1482,26 +1495,25 @@ html[data-theme="dark"] .site-footer {
 }
 
 .footer-legal {
-  padding: 0 0 10px;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .legal-badges {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  padding: 22px 0 0;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 32px 48px;
+  align-items: start;
 }
 
 .legal-badge {
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  padding: 18px 0;
-  border-top: 1px solid var(--line);
 }
 
 .legal-badge-logo {
-  width: 132px;
+  width: 128px;
   max-width: 34vw;
   height: auto;
   display: block;
@@ -1536,7 +1548,7 @@ html[data-theme="dark"] .site-footer {
 .legal-badge-text,
 .legal-badge-link,
 .legal-disclaimer {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.75;
   color: var(--ink-soft);
 }
@@ -1553,8 +1565,14 @@ html[data-theme="dark"] .site-footer {
 .legal-badge-link:hover { color: var(--olive-deep); }
 
 .legal-disclaimer {
-  padding: 8px 0 0;
-  max-width: 900px;
+  margin-top: 20px;
+  max-width: 920px;
+}
+
+.footer-bottom {
+  margin-top: 28px;
+  padding: 20px 0 32px;
+  border-top: 1px solid var(--line);
 }
 
 .legal-modal {
@@ -1744,18 +1762,18 @@ html[data-theme="dark"] .hero-video {
   .map-card iframe {
     min-height: 380px;
   }
+  .footer-wrap {
+    gap: 32px;
+    padding-bottom: 32px;
+  }
   .footer-contact {
     justify-self: start;
-    text-align: left;
+    width: 100%;
+    max-width: 560px;
   }
-
-  .footer-links {
-    justify-content: flex-start;
-  }
-
   .legal-badges {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 24px;
   }
 }
 
@@ -1912,8 +1930,22 @@ html[data-theme="dark"] .hero-video {
   .map-card iframe {
     min-height: 300px;
   }
+  .site-footer {
+    padding-top: 48px;
+  }
   .footer-wrap {
     gap: 28px;
+    padding-bottom: 28px;
+  }
+  .legal-badge {
+    gap: 14px;
+  }
+  .legal-badge-logo {
+    width: 110px;
+  }
+  .footer-bottom {
+    margin-top: 24px;
+    padding: 18px 0 28px;
   }
 }
 
