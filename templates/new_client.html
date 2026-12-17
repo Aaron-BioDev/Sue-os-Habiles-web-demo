@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Nuevo cliente | Armonía y Serenidad Spa{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl">
+  <div class="mb-6">
+    <p class="text-xs uppercase tracking-[0.2em] text-spa-500">Registro</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-spa-900 mt-2">Nuevo cliente</h1>
+    <p class="text-stone-500 mt-2">Captura los datos del cliente e historial médico básico.</p>
+  </div>
+
+  <form method="post" class="bg-white rounded-3xl border border-spa-100 shadow-sm p-5 sm:p-8 space-y-6">
+    <div class="grid gap-5 md:grid-cols-2">
+      <div>
+        <label for="full_name" class="block text-sm font-medium text-stone-700 mb-2">Nombre completo *</label>
+        <input id="full_name" name="full_name" type="text" value="{{ form.get('full_name', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="phone" class="block text-sm font-medium text-stone-700 mb-2">Teléfono *</label>
+        <input id="phone" name="phone" type="text" value="{{ form.get('phone', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-medium text-stone-700 mb-2">Correo</label>
+        <input id="email" name="email" type="email" value="{{ form.get('email', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="birth_date" class="block text-sm font-medium text-stone-700 mb-2">Fecha de nacimiento</label>
+        <input id="birth_date" name="birth_date" type="date" value="{{ form.get('birth_date', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+    </div>
+
+    <div class="rounded-2xl bg-spa-50 border border-spa-100 p-5">
+      <h2 class="text-xl font-semibold text-spa-900 mb-4">Historial médico básico</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div>
+          <label for="allergies" class="block text-sm font-medium text-stone-700 mb-2">Alergias</label>
+          <textarea id="allergies" name="allergies" rows="3" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">{{ form.get('allergies', '') }}</textarea>
+        </div>
+        <div>
+          <label for="pregnancy" class="block text-sm font-medium text-stone-700 mb-2">Embarazo</label>
+          <textarea id="pregnancy" name="pregnancy" rows="3" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">{{ form.get('pregnancy', '') }}</textarea>
+        </div>
+        <div>
+          <label for="surgeries" class="block text-sm font-medium text-stone-700 mb-2">Cirugías</label>
+          <textarea id="surgeries" name="surgeries" rows="3" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">{{ form.get('surgeries', '') }}</textarea>
+        </div>
+        <div>
+          <label for="hypertension" class="block text-sm font-medium text-stone-700 mb-2">Hipertensión</label>
+          <textarea id="hypertension" name="hypertension" rows="3" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">{{ form.get('hypertension', '') }}</textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+      <label class="flex items-start gap-3 text-sm text-stone-700">
+        <input type="checkbox" name="consent" class="mt-1 rounded border-stone-300" {% if form.get('consent') %}checked{% endif %}>
+        <span>Confirmo que el cliente otorgó consentimiento informado para recibir servicios y que la información médica proporcionada es veraz.</span>
+      </label>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button type="submit" class="px-6 py-3 rounded-2xl bg-spa-700 text-white hover:bg-spa-800 transition">Guardar cliente</button>
+      <a href="{{ url_for('dashboard') }}" class="px-6 py-3 rounded-2xl border border-spa-200 text-spa-800 hover:bg-spa-50 transition text-center">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

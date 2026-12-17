@@ -1,297 +1,384 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Spa y Masajes · Bienestar y Estética</title>
-  <meta name="description" content="Relájate con masajes, faciales, aromaterapia y servicios de uñas y estética. Reserva hoy mismo." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Armonía y Serenidad Spa en Mariano Otero, Zapopan. Masajes, faciales y rituales de bienestar en un espacio cálido, privado y pensado para mujeres.">
+  <title>Armonía y Serenidad Spa | Bienestar para mujeres en Zapopan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/logos/ArmoniaLogo.png" type="image/png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('armonia-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var theme = stored || (prefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
 </head>
 <body>
-  <!-- Header -->
-  <header>
-    <div class="container nav">
-      <div class="logo" aria-label="Spa y Masajes">
-        <span class="mark">SH</span><span>Sueños Hábiles</span>
-      </div>
-      <nav class="menu" aria-label="Principal">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Armonía y Serenidad Spa inicio">
+        <img class="brand-logo" src="assets/logos/ArmoniaLogo.png" alt="Armonía y Serenidad Spa" width="160" height="160" decoding="async">
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <a href="#servicios">Servicios</a>
-        <a href="#nosotros">Nosotros</a>
-        <a href="#paquetes">Paquetes</a>
-        <a href="#testimonios">Testimonios</a>
-        <a href="#contacto" class="btn cta">Reservar</a>
+        <a href="#nosotros">Nuestro espacio</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto" class="btn-link">Reservar cita</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Activar modo oscuro">
+          <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 3.5a8.5 8.5 0 1 0 6 14.5A7 7 0 0 1 14.5 3.5z"/></svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M4.5 12H2M22 12h-2.5M5.1 5.1 6.9 6.9M17.1 17.1l1.8 1.8M18.9 5.1l-1.8 1.8M6.9 17.1 5.1 18.9"/></svg>
+          </span>
+          <span class="theme-toggle-text" id="themeToggleText">Modo oscuro</span>
+        </button>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero section">
-    <div class="container hero-wrap">
-      <div>
-        <span class="badge">Santuario de belleza y bienestar</span>
-        <h1>Relájate, embellece y renueva tu energía</h1>
-        <p>Masajes, faciales, aromaterapia y servicios de uñas y estética con diseños personalizados para ti.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#contacto">Reserva tu cita</a>
-          <a class="btn outline" href="#servicios">Ver servicios</a>
-        </div>
-        <div class="hero-feats">
-          <div class="feat"><i>🕯️</i><div><strong>Ambiente zen</strong><div class="muted">Música y aromaterapia</div></div></div>
-          <div class="feat"><i>💅</i><div><strong>Estética y estilo</strong><div class="muted">Uñas y cuidados personalizados</div></div></div>
-          <div class="feat"><i>⏱️</i><div><strong>Reservas fáciles</strong><div class="muted">Rápido y seguro</div></div></div>
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+          <source src="assets/Video/FondoLogo.webm" type="video/webm">
+        </video>
+        <div class="hero-media-overlay"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-place">Mariano Otero, Zapopan</p>
+          <h1>Un momento de calma <em>solo para ti.</em></h1>
+          <p class="hero-text">En Armonía y Serenidad Spa te recibimos en un espacio privado y acogedor, donde cada tratamiento se adapta a lo que tu cuerpo y tu mente necesitan. Aquí puedes bajar el ritmo, con confianza.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Agendar mi cita</a>
+            <a class="btn btn-secondary" href="#servicios">Conocer servicios</a>
+          </div>
+          <div class="trust-row" aria-label="Razones para sentirte en confianza">
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z"/><path d="M9 12l2 2 4-5"/></svg>
+              </span>
+              <span>Atención personalizada</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-7-10a4 4 0 017-2 4 4 0 017 2c0 5.6-7 10-7 10z"/></svg>
+              </span>
+              <span>Espacio cálido y privado</span>
+            </div>
+            <div class="trust-item">
+              <span class="trust-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <span>Con previa cita</span>
+            </div>
+          </div>
         </div>
       </div>
-      <div>
-        <div class="hero-card">
-          <h3>Promoción de temporada</h3>
-          <p class="muted">Masaje relajante + uñas con diseño sencillo</p>
-          <div class="price-big">$899 MXN</div>
-          <p class="muted" style="margin:8px 0 16px">Antes $1,050 MXN · Vigente este mes</p>
-          <a class="btn" href="#contacto">Aprovechar</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Servicios -->
-  <section id="servicios" class="services section">
-    <div class="container">
-      <header class="section-head">
-        <span class="badge">Servicios</span>
-        <h2>Lo que hacemos mejor</h2>
-        <p class="muted">Elige el tratamiento ideal para tu cuerpo, mente y estilo personal.</p>
-      </header>
-      <div class="grid services-grid">
-        <article class="card">
-          <img src="Imagenes/Masaje relajante.jpg" alt="Masaje relajante"/>
-          <div class="card-body">
+    <section class="section section-intro" aria-label="Bienvenida">
+      <div class="container intro-band">
+        <p class="intro-quote">“El autocuidado no es un lujo, es una forma amable de volver a ti.”</p>
+        <p class="intro-sub">Tratamientos realizados con cuidado, productos de calidad y un ambiente que te hace sentir segura.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft brand-carousel-section" aria-label="Marcas para la piel">
+      <div class="container">
+        <div class="section-heading brand-carousel-heading">
+          <div>
+            <p class="section-label">Marcas para la piel</p>
+            <h2>Marcas que cuidan tu piel</h2>
+          </div>
+          <p class="section-lead">Trabajamos con líneas profesionales y podemos adaptar tratamientos según convenios o marcas disponibles.</p>
+        </div>
+      </div>
+      <div class="brand-carousel" aria-label="Carrusel de marcas de ejemplo">
+        <div class="brand-track">
+          <div class="brand-group">
+            <div class="brand-logo-card"><img src="assets/logos/brands/la-roche-posay.png" alt="La Roche-Posay" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/cerave.png" alt="CeraVe" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/avene.png" alt="Avène" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/bioderma.png" alt="Bioderma" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/eucerin.png" alt="Eucerin" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/isdin.png" alt="ISDIN" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/neutrogena.png" alt="Neutrogena" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/vichy.png" alt="Vichy" loading="lazy"></div>
+          </div>
+          <div class="brand-group" aria-hidden="true">
+            <div class="brand-logo-card"><img src="assets/logos/brands/la-roche-posay.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/cerave.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/avene.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/bioderma.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/eucerin.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/isdin.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/neutrogena.png" alt="" loading="lazy"></div>
+            <div class="brand-logo-card"><img src="assets/logos/brands/vichy.png" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </div>
+      <p class="brand-carousel-note container">Marcas de ejemplo. Puedes reemplazarlas por convenios reales.</p>
+    </section>
+
+    <section class="section" id="servicios">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Servicios</p>
+            <h2>Tratamientos pensados para tu bienestar</h2>
+          </div>
+          <p class="section-lead">Cada sesión se personaliza según lo que necesitas ese día. Cuéntanos cómo te sientes y nos encargamos del resto.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">01</span>
+              <p class="service-meta">60 min</p>
+            </div>
             <h3>Masaje relajante</h3>
-            <p class="muted">Presión suave para liberar estrés y tensión.</p>
-            <div class="price">Desde $499</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="Imagenes/Técnica focalizada para nudos musculares.webp" alt="Masaje descontracturante"/>
-          <div class="card-body">
-            <h3>Descontracturante</h3>
-            <p class="muted">Técnica focalizada para nudos musculares.</p>
-            <div class="price">Desde $599</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="Imagenes/Faciales.jpg" alt="Faciales y skincare"/>
-          <div class="card-body">
-            <h3>Faciales</h3>
-            <p class="muted">Limpieza profunda, hidratación y glow saludable.</p>
-            <div class="price">Desde $550</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="Imagenes/Uñas clásicas.webp" alt="Uñas clásicas"/>
-          <div class="card-body">
-            <h3>Uñas clásicas</h3>
-            <p class="muted">Manicure simple y elegante.</p>
-            <div class="price">Desde $300</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="Imagenes/Uñas con diseño.jpg" alt="Uñas con diseño"/>
-          <div class="card-body">
-            <h3>Uñas con diseño</h3>
-            <p class="muted">Diseños creativos, minimalistas o artísticos según tu estilo.</p>
-            <div class="price">Desde $450</div>
-          </div>
-        </article>
-        <article class="card">
-          <img src="Imagenes/Estética integral.jpg" alt="Estética completa"/>
-          <div class="card-body">
-            <h3>Estética integral</h3>
-            <p class="muted">Uñas, manos, pies y tratamientos rápidos de belleza.</p>
-            <div class="price">Desde $600</div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+            <p>Maniobras suaves que liberan tensión y te ayudan a recuperar energía en un ambiente de calma.</p>
+            <a class="service-link" href="#contacto" aria-label="Reservar masaje relajante">Reservar este servicio</a>
+          </article>
 
-  <!-- Nosotros -->
-  <section id="nosotros" class="about section">
-    <div class="container">
-      <div class="grid about-grid">
-        <div>
-          <span class="badge">Nosotros</span>
-          <h2>Un refugio para el alma y la belleza</h2>
-          <p class="muted">Somos un equipo de terapeutas y esteticistas apasionados por el bienestar integral. Diseñamos experiencias personalizadas con técnicas de masaje, aromaterapia, uñas y estética que equilibran cuerpo, mente y estilo.</p>
-          <ul class="features">
-            <li>✔️ Cabinas higienizadas y climatizadas</li>
-            <li>✔️ Productos naturales y cruelty-free</li>
-            <li>✔️ Certificaciones nacionales e internacionales</li>
-          </ul>
-        </div>
-        <div class="pic">
-          <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=1200&auto=format&fit=crop" alt="Instalaciones de spa"/>
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">02</span>
+              <p class="service-meta">50 min</p>
+            </div>
+            <h3>Facial hidratante</h3>
+            <p>Limpieza profunda y nutrición para devolverle frescura, luminosidad y suavidad a tu piel.</p>
+            <a class="service-link" href="#contacto" aria-label="Reservar facial hidratante">Reservar este servicio</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">03</span>
+              <p class="service-meta">60 min</p>
+            </div>
+            <h3>Masaje terapéutico</h3>
+            <p>Alivio enfocado para molestias por estrés, postura o carga diaria en espalda, cuello y piernas.</p>
+            <a class="service-link" href="#contacto" aria-label="Reservar masaje terapéutico">Reservar este servicio</a>
+          </article>
+
+          <article class="service-card">
+            <div class="service-top">
+              <span class="service-number">04</span>
+              <p class="service-meta">45 min</p>
+            </div>
+            <h3>Exfoliación corporal</h3>
+            <p>Renueva tu piel con una sensación limpia, ligera y suave, ideal para consentirte de pies a cabeza.</p>
+            <a class="service-link" href="#contacto" aria-label="Reservar exfoliación corporal">Reservar este servicio</a>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Paquetes -->
-  <section id="paquetes" class="packages section">
-    <div class="container">
-      <header class="section-head">
-        <span class="badge">Paquetes</span>
-        <h2>Elige tu experiencia</h2>
-      </header>
-      <div class="grid packages-grid">
-        <div class="price-card">
-          <h4>Esencial</h4>
-          <div class="price-big">$699</div>
-          <p class="muted">Masaje relajante 60 min</p>
-          <ul class="features">
-            <li>✔️ Aromaterapia</li>
-            <li>✔️ Bebida de cortesía</li>
-            <li>✔️ Música ambiental</li>
-          </ul>
-          <a class="btn" href="#contacto">Reservar</a>
+    <section class="section section-soft" id="nosotros">
+      <div class="container about-grid">
+        <div class="about-media">
+          <div class="about-image-frame">
+            <img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1000&q=80" alt="Manos aplicando un masaje relajante con aceites en un spa" loading="lazy" width="1000" height="1300">
+          </div>
+          <div class="about-quote">
+            <p>Un espacio creado para que te sientas cómoda desde el primer momento.</p>
+          </div>
         </div>
-        <div class="price-card highlight">
-          <h4>Estilo & Relax</h4>
-          <div class="price-big">$1,050</div>
-          <p class="muted">Masaje + uñas con diseño sencillo</p>
-          <ul class="features">
-            <li>✔️ Aromaterapia</li>
-            <li>✔️ Uñas con diseño sencillo</li>
-            <li>✔️ Bebida de cortesía</li>
-          </ul>
-          <a class="btn" href="#contacto">Reservar</a>
-        </div>
-        <div class="price-card">
-          <h4>Estética integral</h4>
-          <div class="price-big">$1,500</div>
-          <p class="muted">Uñas, manos, pies y tratamientos express</p>
-          <ul class="features">
-            <li>✔️ Diseño de uñas personalizado</li>
-            <li>✔️ Tratamiento facial express</li>
-            <li>✔️ Aromaterapia opcional</li>
-          </ul>
-          <a class="btn" href="#contacto">Reservar</a>
+        <div class="about-copy">
+          <p class="section-label">Nuestro espacio</p>
+          <h2>Cerca de ti, pensado para ti</h2>
+          <p class="about-lead">Armonía y Serenidad Spa nació con una idea sencilla: que el autocuidado se sienta cercano, profesional y genuino. Te atendemos en Mariano Otero, Zapopan, en un ambiente tranquilo donde puedes desconectarte sin complicaciones.</p>
+          <div class="about-list">
+            <div class="about-item">
+              <div class="about-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 8.5c0 4.5-8 11-8 11S4 13 4 8.5a4.5 4.5 0 018.6-1.7A4.5 4.5 0 0120 8.5z"/><path d="M9.5 8.5l1.8 1.8 3.7-3.8"/></svg>
+              </div>
+              <div>
+                <h3>Te escuchamos primero</h3>
+                <p>Cada sesión comienza entendiendo cómo te sientes y qué necesitas, para que el tratamiento sea realmente tuyo.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 4l9 6.5"/><path d="M5 9.8V20h14V9.8"/><path d="M9 20v-5h6v5"/></svg>
+              </div>
+              <div>
+                <h3>Ambiente privado y sereno</h3>
+                <p>Un lugar limpio, cálido y discreto donde puedes relajarte con total tranquilidad.</p>
+              </div>
+            </div>
+            <div class="about-item">
+              <div class="about-item-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c-4.5 0-7 3.8-7 7.5 0 4.7 4 8.2 7 9.5 3-1.3 7-4.8 7-9.5C19 6.8 16.5 3 12 3z"/><path d="M12 7v5l3 2"/></svg>
+              </div>
+              <div>
+                <h3>Productos de calidad</h3>
+                <p>Seleccionamos insumos con cuidado para brindarte una experiencia suave, segura y agradable.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Testimonios -->
-  <section id="testimonios" class="testimonials section">
-    <div class="container">
-      <header class="section-head">
-        <span class="badge">Testimonios</span>
-        <h2>Clientes felices</h2>
-      </header>
-      <div class="grid testimonials-grid">
-        <blockquote class="quote">
-          <p>Salí relajada y con mis uñas perfectas. ¡Me encantó!</p>
-          <footer>
-            <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop" alt="María"/>
-            <div><strong>María</strong><div class="muted">Google Reviews</div></div>
-          </footer>
-        </blockquote>
-        <blockquote class="quote">
-          <p>El masaje descontracturante fue increíble y el diseño de uñas muy creativo.</p>
-          <footer>
-            <img class="avatar" src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?q=80&w=200&auto=format&fit=crop" alt="Carlos"/>
-            <div><strong>Carlos</strong><div class="muted">Cliente frecuente</div></div>
-          </footer>
-        </blockquote>
-        <blockquote class="quote">
-          <p>El facial me dejó la piel radiante y el servicio de estética es profesional.</p>
-          <footer>
-            <img class="avatar" src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop" alt="Sofía"/>
-            <div><strong>Sofía</strong><div class="muted">Instagram</div></div>
-          </footer>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <!-- Galería -->
-  <section class="gallery section">
-    <div class="container">
-      <header class="section-head small">
-        <span class="badge">Galería</span>
-      </header>
-      <div class="grid gallery-grid">
-        <img src="Imagenes/Cabina 1.jpg" alt="Cabina 1"/>
-        <img src="Imagenes/Aceites.jpg" alt="Aceites"/>
-        <img src="Imagenes/Toallas.jpg" alt="Toallas"/>
-        <img src="Imagenes/Flores.jpg" alt="Flores"/>
-        <img src="Imagenes/Uñas diseño.jpg" alt="Diseños de uñas"/>
-        <img src="Imagenes/Estética.jpg" alt="Estética integral"/>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contacto -->
-  <section id="contacto" class="section contact">
-    <div class="container">
-      <div class="grid contact-grid">
-        <div>
-          <h2>Reserva tu momento</h2>
-          <p class="muted">Déjanos tus datos y te confirmamos por WhatsApp.</p>
+    <section class="section" id="ubicacion">
+      <div class="container location-grid">
+        <div class="location-copy">
+          <p class="section-label">Ubicación</p>
+          <h2>Visítanos en Mariano Otero</h2>
+          <p class="section-lead">Estamos en una zona de fácil acceso en Zapopan, para que llegar a tu cita sea sencillo y sin prisas.</p>
+          <div class="info-list">
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-6-5-6-10a6 6 0 1112 0c0 5-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+              </span>
+              <div>
+                <p class="info-label">Dirección</p>
+                <p class="info-value">Av. Mariano Otero, Zapopan, Jalisco</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <p class="info-label">Atención</p>
+                <p class="info-value">Con previa cita · Lunes a sábado, 10:00 am - 7:00 pm</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 4h3l2 5-2 1a11 11 0 005 5l1.2-2 4.8 2v3a2 2 0 01-2 2A14 14 0 014 6a2 2 0 012-2z"/></svg>
+              </span>
+              <div>
+                <p class="info-label">WhatsApp / Teléfono</p>
+                <p class="info-value"><a class="text-link" href="tel:+523300000000">+52 33 0000 0000</a></p>
+              </div>
+            </div>
+          </div>
+          <a class="btn btn-primary" href="https://maps.google.com/?q=Mariano+Otero+Zapopan+Jalisco" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a>
         </div>
-        <form onsubmit="event.preventDefault(); alert('¡Gracias! Te contactaremos pronto.');">
-          <input type="text" name="nombre" placeholder="Nombre" required>
-          <input type="tel" name="telefono" placeholder="Teléfono o WhatsApp" required>
-          <select name="servicio" required>
-            <option value="" disabled selected>Selecciona un servicio</option>
-            <option>Masaje relajante</option>
-            <option>Descontracturante</option>
-            <option>Facial</option>
-            <option>Uñas clásicas</option>
-            <option>Uñas con diseño</option>
-            <option>Estética integral</option>
-            <option>Otro</option>
-          </select>
-          <textarea name="mensaje" placeholder="Mensaje o preferencia de horario"></textarea>
-          <button class="btn" type="submit">Enviar</button>
+        <div class="map-card">
+          <iframe title="Mapa de Armonía y Serenidad Spa en Mariano Otero, Zapopan" src="https://www.google.com/maps?q=Mariano+Otero+Zapopan+Jalisco&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="section-label">Contacto</p>
+          <h2>Agenda tu momento de bienestar</h2>
+          <p class="section-lead">Déjanos tus datos y te contactaremos para confirmar disponibilidad y el servicio ideal para ti. Tu información se trata con cuidado y confidencialidad.</p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <span class="contact-detail-label">Teléfono</span>
+              <a class="contact-detail-value" href="tel:+523300000000">+52 33 0000 0000</a>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-detail-label">Correo</span>
+              <a class="contact-detail-value" href="mailto:hola@armoniayserenidadspa.com">hola@armoniayserenidadspa.com</a>
+            </div>
+            <div class="contact-detail">
+              <span class="contact-detail-label">Horario</span>
+              <p class="contact-detail-value">Lunes a sábado, 10:00 am - 7:00 pm</p>
+            </div>
+          </div>
+          <p class="contact-note">
+            <span class="contact-note-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6l7-3z"/></svg>
+            </span>
+            <span>Atención solo con cita previa para brindarte un espacio tranquilo y privado.</span>
+          </p>
+
+          <div class="payment-block" aria-label="Métodos de pago aceptados">
+            <p class="payment-label">Métodos de pago</p>
+            <div class="payment-list">
+              <span class="payment-item"><span class="payment-flag" aria-hidden="true">🇲🇽</span><span>Efectivo (MXN)</span></span>
+              <span class="payment-item"><span class="payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v10H3z"/><path d="M7 12h3M14 12h3"/></svg></span><span>Transferencia bancaria</span></span>
+              <span class="payment-item"><span class="payment-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9h19"/></svg></span><span>Pago con tarjeta</span></span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm" action="contact.php" method="POST" novalidate>
+          <p class="form-intro">Solicita tu cita</p>
+          <div class="form-group">
+            <label for="name">Nombre completo</label>
+            <input type="text" id="name" name="name" placeholder="Tu nombre" autocomplete="name" required aria-required="true" aria-describedby="errorName">
+            <small class="field-error" id="errorName" role="status" aria-live="polite"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input type="email" id="email" name="email" placeholder="tunombre@correo.com" autocomplete="email" required aria-required="true" aria-describedby="errorEmail">
+              <small class="field-error" id="errorEmail" role="status" aria-live="polite"></small>
+            </div>
+            <div class="form-group">
+              <label for="phone">Teléfono / WhatsApp</label>
+              <input type="tel" id="phone" name="phone" placeholder="33 1234 5678" autocomplete="tel" required aria-required="true" aria-describedby="errorPhone">
+              <small class="field-error" id="errorPhone" role="status" aria-live="polite"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="service">Servicio de interés</label>
+            <div class="select-wrap">
+              <select id="service" name="service" required aria-required="true" aria-describedby="errorService">
+                <option value="">Selecciona una opción</option>
+                <option value="Masaje relajante">Masaje relajante</option>
+                <option value="Facial hidratante">Facial hidratante</option>
+                <option value="Masaje terapéutico">Masaje terapéutico</option>
+                <option value="Exfoliación corporal">Exfoliación corporal</option>
+              </select>
+            </div>
+            <small class="field-error" id="errorService" role="status" aria-live="polite"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mensaje</label>
+            <textarea id="message" name="message" rows="4" placeholder="Cuéntanos qué servicio te interesa y tu horario preferido" required aria-required="true" aria-describedby="errorMessage"></textarea>
+            <small class="field-error" id="errorMessage" role="status" aria-live="polite"></small>
+          </div>
+
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+          <button class="btn btn-primary btn-full" type="submit">Enviar solicitud</button>
+          <p class="form-privacy">Al enviar, nos contactaremos contigo solo para confirmar tu cita. No compartimos tus datos.</p>
         </form>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container foot">
-      <div class="col">
-        <div class="logo" aria-label="Spa y Masajes">
-          <span class="mark">S</span><span>Spa y Masajes</span>
-        </div>
-        <p class="foot-desc">Cuidamos de ti con terapias personalizadas y un ambiente de paz.</p>
+  <footer class="site-footer">
+    <div class="container footer-wrap">
+      <div class="footer-brand-block">
+        <a class="brand brand-footer" href="#inicio" aria-label="Armonía y Serenidad Spa inicio">
+          <img class="brand-logo brand-logo-footer" src="assets/logos/ArmoniaLogo.png" alt="Armonía y Serenidad Spa" width="160" height="160" loading="lazy" decoding="async">
+        </a>
+        <p class="footer-tagline">Bienestar, calma y cuidado personalizado para mujeres en Zapopan.</p>
       </div>
-      <div class="col">
-        <h5>Contacto</h5>
-        <p>📍 Av. Bienestar 123, MX</p>
-        <p>📞 (33) 0000 0000</p>
-        <p>✉️ hola@spaymasajes.mx</p>
-      </div>
-      <div class="col">
-        <h5>Horarios</h5>
-        <p>Lun–Sáb: 10:00–20:00</p>
-        <p>Dom: 11:00–17:00</p>
+      <div class="footer-contact">
+        <p>Av. Mariano Otero, Zapopan, Jalisco</p>
+        <p><a class="footer-link" href="tel:+523300000000">+52 33 0000 0000</a></p>
+        <p><a class="footer-link" href="mailto:hola@armoniayserenidadspa.com">hola@armoniayserenidadspa.com</a></p>
       </div>
     </div>
-    <div class="subfoot">
-      <div class="container subfoot-inner">
-        <small>© <span id="year"></span> Spa y Masajes. Todos los derechos reservados.</small>
-        <small><a href="#">Aviso de privacidad</a> · <a href="#">Términos</a></small>
-      </div>
+    <div class="container footer-bottom">
+      <p class="footer-copy">&copy; 2026 Armonía y Serenidad Spa. Todos los derechos reservados.</p>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <script src="assets/js/app.js"></script>
 </body>
 </html>

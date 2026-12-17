@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Agendar cita | Armonía y Serenidad Spa{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl">
+  <div class="mb-6">
+    <p class="text-xs uppercase tracking-[0.2em] text-spa-500">Citas</p>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-spa-900 mt-2">Agendar cita</h1>
+    <p class="text-stone-500 mt-2">Registra la cita y el pago inicial si aplica.</p>
+  </div>
+
+  <form method="post" class="bg-white rounded-3xl border border-spa-100 shadow-sm p-5 sm:p-8 space-y-6">
+    <div class="grid gap-5 md:grid-cols-2">
+      <div class="md:col-span-2">
+        <label for="client_id" class="block text-sm font-medium text-stone-700 mb-2">Cliente *</label>
+        <select id="client_id" name="client_id" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+          <option value="">Selecciona un cliente</option>
+          {% for client in clients %}
+            <option value="{{ client['id'] }}" {% if form.get('client_id') == client['id']|string %}selected{% endif %}>
+              {{ client['full_name'] }} - {{ client['phone'] }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="appointment_date" class="block text-sm font-medium text-stone-700 mb-2">Fecha *</label>
+        <input id="appointment_date" name="appointment_date" type="date" value="{{ form.get('appointment_date', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="appointment_time" class="block text-sm font-medium text-stone-700 mb-2">Hora *</label>
+        <input id="appointment_time" name="appointment_time" type="time" value="{{ form.get('appointment_time', '') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div class="md:col-span-2">
+        <label for="service" class="block text-sm font-medium text-stone-700 mb-2">Servicio *</label>
+        <input id="service" name="service" type="text" value="{{ form.get('service', '') }}" placeholder="Masaje relajante, facial, etc." class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="status" class="block text-sm font-medium text-stone-700 mb-2">Estado</label>
+        <select id="status" name="status" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+          {% set current_status = form.get('status', 'programada') %}
+          <option value="programada" {% if current_status == 'programada' %}selected{% endif %}>Programada</option>
+          <option value="confirmada" {% if current_status == 'confirmada' %}selected{% endif %}>Confirmada</option>
+          <option value="completada" {% if current_status == 'completada' %}selected{% endif %}>Completada</option>
+          <option value="cancelada" {% if current_status == 'cancelada' %}selected{% endif %}>Cancelada</option>
+        </select>
+      </div>
+      <div>
+        <label for="payment_amount" class="block text-sm font-medium text-stone-700 mb-2">Monto de pago</label>
+        <input id="payment_amount" name="payment_amount" type="text" value="{{ form.get('payment_amount', '0') }}" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div>
+        <label for="payment_status" class="block text-sm font-medium text-stone-700 mb-2">Estado de pago</label>
+        {% set current_payment_status = form.get('payment_status', 'pendiente') %}
+        <select id="payment_status" name="payment_status" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+          <option value="pendiente" {% if current_payment_status == 'pendiente' %}selected{% endif %}>Pendiente</option>
+          <option value="pagado" {% if current_payment_status == 'pagado' %}selected{% endif %}>Pagado</option>
+        </select>
+      </div>
+      <div>
+        <label for="payment_method" class="block text-sm font-medium text-stone-700 mb-2">Método de pago</label>
+        <input id="payment_method" name="payment_method" type="text" value="{{ form.get('payment_method', '') }}" placeholder="Efectivo, tarjeta..." class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">
+      </div>
+      <div class="md:col-span-2">
+        <label for="notes" class="block text-sm font-medium text-stone-700 mb-2">Notas</label>
+        <textarea id="notes" name="notes" rows="4" class="w-full rounded-2xl border border-spa-200 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-spa-200">{{ form.get('notes', '') }}</textarea>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button type="submit" class="px-6 py-3 rounded-2xl bg-spa-700 text-white hover:bg-spa-800 transition">Guardar cita</button>
+      <a href="{{ url_for('dashboard') }}" class="px-6 py-3 rounded-2xl border border-spa-200 text-spa-800 hover:bg-spa-50 transition text-center">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

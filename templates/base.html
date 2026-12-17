@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Armonía y Serenidad Spa{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spa: {
+              50: '#f8f6f2',
+              100: '#efe9df',
+              200: '#ddd2c2',
+              300: '#c6b39c',
+              400: '#b08f72',
+              500: '#9b7357',
+              600: '#805d46',
+              700: '#674a3a',
+              800: '#543f33',
+              900: '#47362d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-spa-50 text-stone-800 min-h-screen">
+  <header class="bg-white border-b border-spa-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <a href="{{ url_for('dashboard') }}" class="text-2xl font-semibold tracking-[0.18em] text-spa-800">Armonía y Serenidad Spa</a>
+          <p class="text-sm text-stone-500 mt-1">Gestión de clientes, fichas clínicas y citas</p>
+        </div>
+        <nav class="flex flex-wrap gap-2 sm:gap-3">
+          <a href="{{ url_for('dashboard') }}" class="px-4 py-2 rounded-full bg-spa-100 text-spa-800 hover:bg-spa-200 transition">Panel</a>
+          <a href="{{ url_for('new_client') }}" class="px-4 py-2 rounded-full bg-spa-100 text-spa-800 hover:bg-spa-200 transition">Nuevo cliente</a>
+          <a href="{{ url_for('new_appointment') }}" class="px-4 py-2 rounded-full bg-spa-100 text-spa-800 hover:bg-spa-200 transition">Agendar cita</a>
+          <a href="{{ url_for('export_csv') }}" class="px-4 py-2 rounded-full bg-spa-700 text-white hover:bg-spa-800 transition">Exportar CSV</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="space-y-3 mb-6">
+          {% for category, message in messages %}
+            <div class="rounded-2xl px-4 py-3 text-sm {% if category == 'error' %}bg-red-50 text-red-700 border border-red-200{% else %}bg-emerald-50 text-emerald-700 border border-emerald-200{% endif %}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
